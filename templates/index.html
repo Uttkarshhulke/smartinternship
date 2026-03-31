@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInternship | AI Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --accent: #10b981;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #1f2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: white; cursor: pointer; }
+        .logo span { color: var(--primary); }
+
+        .nav-links button {
+            background: transparent; border: none; color: var(--text-muted);
+            font-size: 16px; font-weight: 600; cursor: pointer; padding: 10px 20px;
+            border-radius: 8px; transition: 0.3s;
+        }
+        .nav-links button:hover, .nav-links button.active {
+            background: rgba(59, 130, 246, 0.1); color: var(--primary);
+        }
+
+        /* Page System */
+        .page { display: none; animation: fadeIn 0.4s ease-in-out; padding: 40px 20px; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Premium Containers & Cards */
+        .container { max-width: 900px; margin: 0 auto; }
+        .header-title { text-align: center; font-size: 38px; margin-bottom: 10px; font-weight: 700; }
+        .header-sub { text-align: center; color: var(--text-muted); font-size: 18px; margin-bottom: 40px; }
+
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        /* Large, Attractive Inputs */
+        .input-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        input, select {
+            width: 100%; padding: 18px; font-size: 16px; background: #1f2937;
+            border: 2px solid transparent; border-radius: 12px; color: white;
+            transition: 0.3s; outline: none;
+        }
+        input:focus, select:focus { border-color: var(--primary); background: #111827; box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+
+        /* Premium Buttons */
+        .btn-main {
+            width: 100%; padding: 18px; font-size: 18px; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
+            color: white; border: none; border-radius: 12px; cursor: pointer;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6); }
+
+        .btn-apply { background: linear-gradient(135deg, var(--accent), #34d399); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); border: none; padding: 12px 20px; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s;}
+        .btn-apply:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6); }
+        
+        .btn-gap { background: #374151; border: none; padding: 12px 20px; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; margin-right: 10px;}
+        .btn-gap:hover { background: #4b5563; }
+
+        /* Success Screen */
+        .success-screen { display: none; text-align: center; padding: 40px 0; }
+        .success-icon { font-size: 80px; margin-bottom: 20px; display: inline-block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .generated-id { font-size: 60px; font-weight: 700; color: var(--primary); letter-spacing: 2px; text-shadow: 0 0 20px rgba(59, 130, 246, 0.5); margin: 20px 0; }
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+        /* Tags and Suggestions */
+        .skill-tag { display: inline-block; background: rgba(59, 130, 246, 0.2); border: 1px solid var(--primary); color: #93c5fd; padding: 8px 16px; border-radius: 20px; margin: 5px; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .skill-tag:hover { background: #ef4444; border-color: #ef4444; color: white; }
+        #suggestions { background: #1f2937; border-radius: 8px; max-height: 200px; overflow-y: auto; position: absolute; width: calc(100% - 80px); z-index: 10; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+        .suggestion-item { padding: 12px 20px; cursor: pointer; border-bottom: 1px solid #374151; }
+        .suggestion-item:hover { background: #374151; }
+
+        /* Match Cards */
+        .match-card { background: #1f2937; border-left: 5px solid var(--primary); border-radius: 12px; padding: 25px; margin-bottom: 20px; transition: 0.3s; }
+        .match-card:hover { transform: translateX(5px); box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .match-title { font-size: 24px; font-weight: 700; color: white; margin-bottom: 5px; }
+        .match-company { color: var(--text-muted); font-size: 16px; margin-bottom: 15px; display: block; }
+        .match-score { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 15px; font-size: 14px; border: 1px solid #10b981; }
+        
+        /* 🔥 AI Explanation Box */
+        .match-explanation { background: rgba(59, 130, 246, 0.1); color: #93c5fd; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; border-left: 3px solid #3b82f6; }
+
+        /* Toast */
+        #toast { position: fixed; bottom: 30px; right: 30px; padding: 15px 30px; border-radius: 10px; color: white; font-weight: bold; display: none; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .toast-success { background: var(--accent); }
+        .toast-error { background: #ef4444; }
+
+        .loader { border: 4px solid #374151; border-top: 4px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 30px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="switchPage('page-profile')">Smart<span>Internship</span></div>
+        <div class="nav-links">
+            <button id="nav-profile" class="active" onclick="switchPage('page-profile')">Create Profile</button>
+            <button id="nav-matches" onclick="switchPage('page-matches')">My Matches</button>
+            <button id="nav-admin" onclick="switchPage('page-admin')">Admin Dashboard</button>
+        </div>
+    </nav>
+
+    <div id="page-profile" class="page active">
+        <div class="container">
+            <h1 class="header-title">Launch Your Career</h1>
+            <p class="header-sub">Build your technical profile and let our AI find your perfect internship.</p>
+
+            <div class="card" id="login-card" style="border: 2px solid var(--primary); background: rgba(59, 130, 246, 0.05);">
+                <h3 style="margin-bottom: 15px; font-size: 20px;">Already have an account?</h3>
+                <div style="display: flex; gap: 15px;">
+                    <input id="login_email" type="email" placeholder="Enter your email to login..." style="flex: 1;">
+                    <button class="btn-main" onclick="loginUser()" style="width: auto; padding: 0 40px;">Login ➔</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-weight: bold;">
+                — OR CREATE A NEW PROFILE —
+            </div>
+
+            <div class="card" id="profile-card">
+                <div id="profile-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input id="name" placeholder="e.g. Tushar Balpande">
+                    </div>
+                    
+                    <div class="input-group" style="display: flex; gap: 20px;">
+                        <div style="flex: 1;">
+                            <label>Email Address</label>
+                            <input id="email" type="email" placeholder="tushar@example.com">
+                        </div>
+                        <div style="flex: 1;">
+                            <label>Current CGPA</label>
+                            <input id="cgpa" type="number" step="0.1" min="0" max="10" placeholder="e.g. 8.5">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Academic Branch</label>
+                        <select id="branch">
+                            <option value="" disabled selected>Select your Specialization</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Electronics & Telecom">Electronics & Telecom</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" style="position: relative;">
+                        <label>Technical Skills</label>
+                        <input id="skillInput" placeholder="Search skills (e.g., Python, React, SQL)..." autocomplete="off">
+                        <div id="suggestions"></div>
+                        <div id="selectedSkills" style="margin-top: 15px;"></div>
+                    </div>
+
+                    <button class="btn-main" onclick="addUser()">Generate Smart Profile ➔</button>
+                </div>
+
+                <div id="success-screen" class="success-screen">
+                    <div class="success-icon">🎉</div>
+                    <h2>Profile Created Successfully!</h2>
+                    <p style="color: var(--text-muted); margin-top: 10px; font-size: 18px;">Your unique SmartInternship ID is:</p>
+                    <div class="generated-id" id="display-new-id">1001</div>
+                    <p style="color: #34d399; font-weight: bold; margin-bottom: 30px;">✓ ID automatically saved securely in your browser.</p>
+                    
+                    <button class="btn-main" onclick="switchPage('page-matches')">View My Internship Matches Now ➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-matches" class="page">
+        <div class="container">
+            <h1 class="header-title">Your AI Matches</h1>
+            <p class="header-sub">Internships curated specifically for your skill set using Cosine Similarity.</p>
+            
+            <div class="card" style="display: flex; gap: 15px; background: transparent; padding: 0; box-shadow: none; border: none;">
+                <input id="user_id" placeholder="Enter User ID manually (if not logged in)" style="flex: 1;">
+                <button class="btn-main" onclick="getRecommendations()" style="width: auto; padding: 0 40px;">Scan Database</button>
+            </div>
+
+            <div id="results" style="margin-top: 30px;">
+                <div style="text-align: center; color: var(--text-muted); padding: 50px;">
+                    <span style="font-size: 40px;">🤖</span><br><br>
+                    Click "Scan Database" to let the AI process your profile.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-admin" class="page">
+        <div class="container" style="max-width: 1000px;">
+            <h1 class="header-title">Admin Console</h1>
+            <p class="header-sub">Live tracking of all student applications across the platform.</p>
+            
+            <div class="card">
+                <button class="btn-main" onclick="fetchAllApplications()" style="background: linear-gradient(135deg, #f59e0b, #d97706);">Fetch Live Applications Data</button>
+                <div id="admin-results" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+<script>
+// ================== PAGE NAVIGATION ==================
+function switchPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    
+    document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
+    let navMap = { 'page-profile': 'nav-profile', 'page-matches': 'nav-matches', 'page-admin': 'nav-admin' };
+    document.getElementById(navMap[pageId]).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (pageId === 'page-matches') {
+        let savedId = localStorage.getItem("current_user_id");
+        if(savedId) {
+            document.getElementById('user_id').value = savedId;
+            getRecommendations(); 
+        }
+    }
+}
+
+// ================== SKILLS LOGIC ==================
+const skillsList = [
+    {id:1, name:"Python"}, {id:2, name:"JavaScript"}, {id:3, name:"TypeScript"}, {id:4, name:"Java"}, {id:5, name:"C++"}, {id:6, name:"C#"}, {id:7, name:"C"}, {id:8, name:"Ruby"}, {id:9, name:"Go"}, {id:10, name:"Rust"}, {id:11, name:"PHP"}, {id:12, name:"Swift"}, {id:13, name:"Kotlin"}, {id:14, name:"R"}, {id:15, name:"MATLAB"},
+    {id:16, name:"HTML"}, {id:17, name:"CSS"}, {id:18, name:"React.js"}, {id:19, name:"Angular"}, {id:20, name:"Vue.js"}, {id:21, name:"Next.js"}, {id:22, name:"Tailwind CSS"}, {id:23, name:"Bootstrap"}, {id:24, name:"Web Development"}, {id:25, name:"Frontend Development"}, {id:26, name:"UI/UX Design"}, {id:27, name:"Figma"},
+    {id:28, name:"Node.js"}, {id:29, name:"Express.js"}, {id:30, name:"Django"}, {id:31, name:"Flask"}, {id:32, name:"FastAPI"}, {id:33, name:"Spring Boot"}, {id:34, name:"ASP.NET"}, {id:35, name:"REST APIs"}, {id:36, name:"GraphQL"}, {id:37, name:"Backend Development"}, {id:38, name:"Full Stack Development"},
+    {id:39, name:"SQL"}, {id:40, name:"MySQL"}, {id:41, name:"PostgreSQL"}, {id:42, name:"MongoDB"}, {id:43, name:"Redis"}, {id:44, name:"Oracle"}, {id:45, name:"Firebase"}, {id:46, name:"DBMS"},
+    {id:47, name:"Machine Learning"}, {id:48, name:"Deep Learning"}, {id:49, name:"Artificial Intelligence"}, {id:50, name:"Data Science"}, {id:51, name:"Data Analysis"}, {id:52, name:"NLP"}, {id:53, name:"Computer Vision"}, {id:54, name:"TensorFlow"}, {id:55, name:"PyTorch"}, {id:56, name:"Scikit-learn"}, {id:57, name:"Pandas"}, {id:58, name:"NumPy"}, {id:59, name:"Excel"}, {id:60, name:"Power BI"}, {id:61, name:"Tableau"}, {id:62, name:"Prompt Engineering"},
+    {id:63, name:"Git"}, {id:64, name:"GitHub"}, {id:65, name:"Docker"}, {id:66, name:"Kubernetes"}, {id:67, name:"AWS"}, {id:68, name:"Google Cloud"}, {id:69, name:"Azure"}, {id:70, name:"Linux"}, {id:71, name:"CI/CD"}, {id:72, name:"Agile"}, {id:73, name:"Scrum"},
+    {id:74, name:"Communication"}, {id:75, name:"Teamwork"}, {id:76, name:"Leadership"}, {id:77, name:"Problem Solving"}, {id:78, name:"Critical Thinking"}, {id:79, name:"Time Management"}, {id:80, name:"Adaptability"}, {id:81, name:"Work Ethic"}, {id:82, name:"Public Speaking"}, {id:83, name:"Project Management"}
+];
+
+let selectedSkills = [];
+
+document.getElementById("skillInput").addEventListener("input", function() {
+    let input = this.value.toLowerCase();
+    let suggestions = document.getElementById("suggestions");
+    suggestions.innerHTML = "";
+    if (!input) return;
+
+    let filtered = skillsList.filter(skill => skill.name.toLowerCase().includes(input));
+    filtered.forEach(skill => {
+        let div = document.createElement("div");
+        div.classList.add("suggestion-item");
+        let regex = new RegExp(`(${input})`, "gi");
+        div.innerHTML = skill.name.replace(regex, "<span style='color: #38bdf8; font-weight: bold;'>$1</span>");
+        div.onclick = () => addSkill(skill);
+        suggestions.appendChild(div);
+    });
+});
+
+function addSkill(skill) {
+    if (selectedSkills.find(s => s.id === skill.id)) {
+        document.getElementById("skillInput").value = "";
+        document.getElementById("suggestions").innerHTML = "";
+        return; 
+    }
+    selectedSkills.push(skill);
+    let tag = document.createElement("span");
+    tag.classList.add("skill-tag");
+    tag.innerText = skill.name + " ✕"; 
+    tag.onclick = () => { selectedSkills = selectedSkills.filter(s => s.id !== skill.id); tag.remove(); };
+    document.getElementById("selectedSkills").appendChild(tag);
+    document.getElementById("suggestions").innerHTML = "";
+    document.getElementById("skillInput").value = "";
+    document.getElementById("skillInput").focus(); 
+}
+
+// ================== 🔥 NEW: LOGIN USER 🔥 ==================
+function loginUser() {
+    let email = document.getElementById("login_email").value;
+    if(!email) { showToast("Please enter an email address.", "error"); return; }
+
+    document.querySelector('#login-card button').innerText = "Verifying...";
+
+    fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.querySelector('#login-card button').innerText = "Login ➔";
+        if (data.error) {
+            showToast(data.error, "error"); 
+        } else {
+            showToast(data.message, "success");
+            localStorage.setItem("current_user_id", data.user_id);
+            document.getElementById('user_id').value = data.user_id;
+            switchPage('page-matches'); // Teleport them straight to matches!
+        }
+    })
+    .catch(err => {
+        document.querySelector('#login-card button').innerText = "Login ➔";
+        showToast("Server Error", "error");
+    });
+}
+
+// ================== ADD USER ==================
+function addUser() {
+    let skillIds = selectedSkills.map(s => s.id);
+    let name = document.getElementById('name').value;
+    let email = document.getElementById('email').value;
+    let cgpa = document.getElementById('cgpa').value;
+    let branch = document.getElementById('branch').value;
+
+    if(!name || !email || !cgpa || !branch || skillIds.length === 0) {
+        showToast("Please fill all fields and add at least 1 skill.", "error");
+        return;
+    }
+
+    document.querySelector('#profile-form .btn-main').innerText = "Generating Profile...";
+
+    fetch('/add_user', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name: name, email: email, cgpa: cgpa, branch: branch, skills: skillIds })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            showToast("Error: " + data.error, "error"); 
+            document.querySelector('#profile-form .btn-main').innerText = "Generate Smart Profile ➔";
+        } else {
+            showToast("Profile Created!", "success");
+            let extractedId = data.message.match(/\d+/)[0]; 
+            localStorage.setItem("current_user_id", extractedId);
+            document.getElementById('user_id').value = extractedId;
+            
+            document.getElementById("profile-form").style.display = "none";
+            document.getElementById("login-card").style.display = "none";
+            document.getElementById("display-new-id").innerText = extractedId;
+            document.getElementById("success-screen").style.display = "block";
+        }
+    })
+    .catch(err => showToast("Server Error", "error"));
+}
+
+// ================== RECOMMENDATIONS ENGINE (ML VERSION) ==================
+function getRecommendations() {
+    let userId = document.getElementById('user_id').value;
+    if(!userId) { showToast("Please enter a User ID", "error"); return; }
+
+    document.getElementById('results').innerHTML = "<div class='loader'></div>";
+
+    fetch(`/recommend/${userId}`)
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) { document.getElementById('results').innerHTML = `<p style="color:#ef4444;">Error: ${data.error}</p>`; return; }
+        
+        let output = "";
+        if(data.length === 0){
+            output = "<div class='card' style='text-align:center;'>No matching internships found for your CGPA and Skills.</div>";
+        } else {
+            data.forEach(item => {
+                output += `
+                <div class="match-card">
+                    <div class="match-title">${item.title}</div>
+                    <span class="match-company">🏢 ${item.company}</span>
+                    <span class="match-score">⚡ Compatibility Score: ${Math.round(item.match_score)}%</span><br>
+
+                    <div class="match-explanation">
+                        💡 <b>AI Analysis:</b> ${item.explanation}
+                    </div>
+
+                    <button class="btn-gap" onclick="showSkillGap(${item.internship_id})">🔍 Skill Gap Analysis</button>
+                    <button class="btn-apply" onclick="applyInternship(${item.internship_id})">✅ One-Click Apply</button>
+
+                    <div id="gap-${item.internship_id}" style="margin-top: 15px; color: #f87171; font-size: 15px;"></div>
+                </div>
+                `;
+            });
+        }
+        document.getElementById('results').innerHTML = output;
+    })
+    .catch(err => document.getElementById('results').innerHTML = "<p style='color:#ef4444;'>Critical Error.</p>");
+}
+
+// ================== APPLY & SKILL GAP ==================
+function applyInternship(id) {
+    let myUserId = localStorage.getItem("current_user_id") || document.getElementById('user_id').value;
+    if (!myUserId) { showToast("Please log in first!", "error"); return; }
+
+    fetch('/apply',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ user_id: myUserId, internship_id: id })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) showToast("Error: " + data.error, "error");
+        else showToast("Application Sent Successfully! 🎉", "success");
+    }).catch(err => showToast("Error applying", "error"));
+}
+
+function showSkillGap(internshipId) {
+    let userId = document.getElementById('user_id').value;
+    fetch(`/skill-gap/${userId}/${internshipId}`)
+    .then(res => res.json())
+    .then(data => {
+        let output = "<b style='color: white;'>Action Required - Missing Skills:</b><br>";
+        if(data.length === 0) output = "<span style='color: #34d399; font-weight:bold;'>Perfect match! You have all required skills.</span>";
+        else data.forEach(skill => output += `<span style="display:inline-block; background:#7f1d1d; color:white; padding:4px 10px; border-radius:6px; margin:4px 4px 0 0; font-size:13px;">${skill.skill_name}</span>`);
+        document.getElementById(`gap-${internshipId}`).innerHTML = output;
+    });
+}
+
+// ================== ADMIN DASHBOARD ==================
+function fetchAllApplications() {
+    document.getElementById('admin-results').innerHTML = "<div class='loader'></div>";
+    fetch('/all_applications')
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) { showToast("Error: " + data.error, "error"); return; }
+        if (data.length === 0) { document.getElementById('admin-results').innerHTML = "<p>No applications found.</p>"; return; }
+
+        let output = `
+        <table style="width:100%; text-align:left; border-collapse: collapse; margin-top:10px; font-size: 16px;">
+            <tr style="border-bottom: 2px solid #374151; color: var(--text-muted);">
+                <th style="padding:15px;">App ID</th><th>Candidate</th><th>Company</th><th>Role</th><th>Status</th>
+            </tr>`;
+
+        data.forEach(app => {
+            output += `
+            <tr style="border-bottom: 1px solid #1f2937; transition: 0.2s;" onmouseover="this.style.background='#1f2937'" onmouseout="this.style.background='transparent'">
+                <td style="padding:15px; color:var(--primary); font-weight:bold;">#${app.application_id}</td>
+                <td style="font-weight:bold; color: white;">${app.name} <span style="font-size:12px; font-weight:normal; color:#9ca3af;">(ID:${app.user_id})</span></td>
+                <td style="color:#fbbf24;">🏢 ${app.company}</td>
+                <td style="color: #cbd5e1;">${app.internship}</td>
+                <td><span style="background:rgba(16,185,129,0.2); color:#34d399; border: 1px solid #10b981; padding:6px 12px; border-radius:20px; font-size:13px; font-weight: bold;">${app.status}</span></td>
+            </tr>`;
+        });
+        
+        output += "</table>";
+        document.getElementById('admin-results').innerHTML = output;
+    });
+}
+
+function showToast(message, type="success") {
+    let toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.className = type === "success" ? "toast-success" : "toast-error";
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 4000);
+}
+
+window.onload = function() {
+    let savedId = localStorage.getItem("current_user_id");
+    if(savedId) document.getElementById('user_id').value = savedId;
+};
+</script>
+</body>
+</html>

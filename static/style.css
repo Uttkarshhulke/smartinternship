@@ -1,0 +1,171 @@
+/* Reset & Main Body (Dark Theme) */
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+    padding-top: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+/* Card Layout */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    color: #38bdf8;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+input {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 5px;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+.apply-btn {
+    background: #22c55e;
+    margin-top: 10px;
+    color: white;
+}
+
+.apply-btn:hover {
+    background: #16a34a;
+}
+
+/* Result Cards */
+.result-card {
+    background: #334155;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.result-card:hover {
+    transform: scale(1.02);
+    background: #3b4c63;
+}
+
+/* Interactive Skill Tags */
+.skill-tag {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.skill-tag:hover {
+    background: #ef4444; /* Turns red so users know it deletes on click */
+    color: white;
+}
+
+/* Search Suggestions Dropdown */
+#suggestions {
+    background: #334155;
+    max-height: 150px;
+    overflow-y: auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #1e293b;
+}
+
+.suggestion-item:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* Loading Spinner */
+.loader {
+    border: 5px solid #1e293b;
+    border-top: 5px solid #38bdf8;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 15px auto;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Toast Notifications */
+#toast {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.toast-success { background: #22c55e; }
+.toast-error { background: #ef4444; }
